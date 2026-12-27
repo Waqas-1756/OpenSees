@@ -1,8 +1,12 @@
 """TimberHoffman3D in a fibre section. Units lb, in. Green Douglas-fir values."""
 import math
 
-import opensees as ops
 import pytest
+
+try:
+    import opensees as ops
+except ModuleNotFoundError:
+    import openseespy.opensees as ops
 
 E1, G12, G13, G23, FC, FT = 1.51e6, 96640., 96640., 10570., 3784., 5800.
 TIMBER = (E1, 75500., 75500., .374, .374, .40, G12, G13, G23, FC, 382., 382., FT, 300., 300., 904., 904., 250.,
