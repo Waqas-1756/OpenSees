@@ -67,8 +67,12 @@ jobs:
           $env:PYTHONPATH = "$PWD/opensees_hoffman"
           python ./EXAMPLES/ExamplePython/example_variable_analysis.py
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          python -m pytest -v tests/test_TimberHoffman3D.py
+          python -m pytest -v --tb=short tests/test_TimberHoffman3D.py | Tee-Object -Variable log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { $log | Select-String -Pattern "^E |FAILED|^ERROR" | Select-Object -First 9 | ForEach-Object { Write-Host "::error::$_" } }
+          exit $code
       - uses: actions/upload-artifact@v4
+        if: success() || failure()
         with:
           name: opensees_hoffman
           path: ./opensees_hoffman/
